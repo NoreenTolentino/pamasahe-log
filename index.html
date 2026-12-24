@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Log your daily fare and see your weekly and monthly commute spending against your budget.">
+  <meta name="theme-color" content="#0b1b33">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b1b33'/%3E%3Cpath d='M7 21h18M7 21l2-8h14l2 8M11 25h2M19 25h2' fill='none' stroke='%23f5c518' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>Pamasahe Log</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <noscript><p class="fatal">This app needs JavaScript. Open index.html in a real browser, for example with Live Server, and not in the simple preview.</p></noscript>
+
+  <header class="topbar">
+    <a class="brand" href="#"><span class="mark" aria-hidden="true"></span>Pamasahe Log</a>
+    <button id="newBtn" class="btn primary" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add<span class="long">&nbsp;fare</span></button>
+  </header>
+
+  <main>
+    <h1 class="sr-only">Pamasahe Log</h1>
+    <div class="layout">
+      <div class="overview">
+        <nav class="month-nav" aria-label="Month">
+          <button class="icon-btn" data-act="prevMonth" aria-label="Previous month"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <h2 id="monthTitle"></h2>
+          <button id="nextBtn" class="icon-btn" data-act="nextMonth" aria-label="Next month"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        </nav>
+        <section id="summary" class="summary"></section>
+        <section class="block">
+          <h2>Weekly totals</h2>
+          <ul id="weeks" class="weeks"></ul>
+        </section>
+      </div>
+      <section class="block history">
+        <h2>Fares</h2>
+        <div id="history"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="dialog"></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script>
+    addEventListener('error', (e) => {
+      if (document.querySelector('.fatal')) return;
+      const file = (e.target.src || '').split('/').pop();
+      const problem = file ? `${file} could not be loaded` : `${e.message} (${(e.filename || '').split('/').pop()}, line ${e.lineno})`;
+      document.body.insertAdjacentHTML('afterbegin', `<p class="fatal">Something went wrong: ${problem}. Make sure all files of this project are in place and not mixed with files of another project.</p>`);
+    }, true);
+  </script>
+  <script src="js/store.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
