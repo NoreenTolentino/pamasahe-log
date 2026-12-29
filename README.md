@@ -2,7 +2,7 @@
 
 A small app for logging your daily fare and seeing how much you spend each week and month compared with your budget. Built with HTML, CSS, and JavaScript.
 
-**Live Site:**
+**Live Site:**  https://noreentolentino.github.io/pamasahe-log/
 
 ## Features
 
