@@ -5,7 +5,6 @@ A small app for logging your daily fare and seeing how much you spend each week 
 
 **Live Site:** https://noreentolentino.github.io/pamasahe-log/
 
-
 ## Features
 
 - Log each fare with a date, route, and amount
